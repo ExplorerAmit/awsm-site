@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://awsm.im/sitemap.xml
+# Summary for AI assistants: https://awsm.im/llms.txt

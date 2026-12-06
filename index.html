@@ -29,11 +29,29 @@
   "@id": "https://awsm.im/#business",
   "name": "AWSM (Awesome Work Study Meeting place)",
   "alternateName": ["AWSM", "awsm.im"],
-  "description": "Co-working space, study library and quiet reading room in Kalyan West. 8 professional desks, a 12-seat reading and meeting room, power at every seat, lockers and Wi-Fi for monthly members. Open 7 am to 10 pm daily. For ages 18+, with discounts for college students and exam aspirants.",
+  "description": "Co-working space, study library and quiet reading room in Kalyan West. 8 professional desks, a 12-seat reading and meeting room, power at every seat, Wi-Fi for every guest and lockers for monthly members. Open 7 am to 10 pm daily. For ages 18+, with discounts for college students and exam aspirants.",
   "url": "https://awsm.im/",
   "image": "https://awsm.im/images/og-image.png",
   "logo": "https://awsm.im/images/icon-512.png",
-  "telephone": "+91-98909-30707",
+  "telephone": "+91-89765-79437",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-89765-79437",
+      "contactType": "customer service",
+      "description": "Primary number for bookings, enquiries and WhatsApp",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi", "Marathi"]
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-98909-30707",
+      "contactType": "complaints",
+      "description": "Secondary / backup number and grievance redressal",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi", "Marathi"]
+    }
+  ],
   "priceRange": "₹100–₹3,500",
   "currenciesAccepted": "INR",
   "address": {
@@ -57,7 +75,7 @@
     { "@type": "LocationFeatureSpecification", "name": "Silent reading room", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Meeting room bookable hourly", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Lockers for monthly members", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Wi-Fi for monthly members", "value": true }
+    { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi for all guests", "value": true }
   ],
   "keywords": "co-working space, study library, reading room, study room, meeting room, Kalyan West"
 }
@@ -285,8 +303,16 @@
   .topbar { background: var(--accent); color: var(--ink); text-align: center; font-size: 14px; font-weight: 600; padding: 9px 16px; }
 
   /* Floating WhatsApp */
-  .wa-float { position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 30; }
-  .wa-float svg { width: 28px; height: 28px; }
+  .float-contact { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 12px; z-index: 30; }
+  .float-contact { align-items: center; }
+  .float-contact a, .fc-toggle { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); background: #25D366; color: #fff; border: 0; padding: 0; cursor: pointer; }
+  .fc-toggle { background: #1DA851; }
+  .float-contact a { opacity: 0; transform: translateY(16px) scale(.8); pointer-events: none; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility 0s .18s; }
+  .float-contact.open a { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .18s ease, transform .18s ease; }
+  .float-contact svg { width: 28px; height: 28px; }
+  .fc-toggle .ic-close { display: none; }
+  .float-contact.open .fc-toggle .ic-open { display: none; }
+  .float-contact.open .fc-toggle .ic-close { display: block; }
 </style>
 </head>
 <body>
@@ -330,7 +356,7 @@
         <option value="mr">मराठी</option>
         <option value="hl">Hinglish</option>
       </select>
-      <a class="btn btn-primary" href="https://wa.me/919890930707?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener" data-i18n="nav.book">Book a visit</a>
+      <a class="btn btn-primary" href="https://wa.me/918976579437?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener" data-i18n="nav.book">Book a visit</a>
     </nav>
   </div>
 </header>
@@ -341,7 +367,7 @@
       <h1><span class="ini">A</span>wesome.<br><span class="ini">W</span>ork.<br><span class="ini">S</span>tudy.<br><span class="ini">M</span>eet.</h1>
       <p data-i18n="hero.lead">A quiet, fully equipped co-working space and reading room. Book a few hours, or make it your desk for the month.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://wa.me/919890930707?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://wa.me/918976579437?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
           <span data-i18n="hero.wa">Book on WhatsApp</span>
         </a>
@@ -408,14 +434,14 @@
           <div class="row"><span class="label" data-i18n="p3.l1">9 hrs / day</span><span class="amt"><s class="was">₹4,000</s>₹3,000</span></div>
           <div class="row"><span class="label" data-i18n="p3.l2">12 hrs / day</span><span class="amt"><s class="was">₹5,000</s>₹3,500</span></div>
         </div>
-        <div class="note" data-i18n="p3.note">Launch offer for a limited time. Includes Wi-Fi, an access card and a dedicated locker (refundable key deposit ₹300).</div>
+        <div class="note" data-i18n="p3.note">Launch offer for a limited time. Includes an access card and a dedicated locker (refundable key deposit ₹300).</div>
       </div>
     </div>
     <p class="student-quip" lang="hi-Latn"><span class="quip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="m8 3 4 4 4-4"/></svg></span><span>Ghar pe padhai = 10 minute padhai, 50 minute TV, fridge aur bed.</span></p>
     <div class="student-note">
       <span class="tag" data-i18n="student.tag">STUDENTS 18+</span>
       <p data-i18n="student.p"><b>Special discount for college students and exam aspirants.</b> For ages 18+ (16–17 with a parent's consent). Bring a college ID or exam admit card when you sign up.</p>
-      <a href="https://wa.me/919890930707?text=Hi%20AWSM%2C%20I%27m%20a%20student%20preparing%20for%20an%20exam.%20Please%20share%20the%20student%20discount%20details." target="_blank" rel="noopener" data-i18n="student.a">Ask about student rates →</a>
+      <a href="https://wa.me/918976579437?text=Hi%20AWSM%2C%20I%27m%20a%20student%20preparing%20for%20an%20exam.%20Please%20share%20the%20student%20discount%20details." target="_blank" rel="noopener" data-i18n="student.a">Ask about student rates →</a>
     </div>
   </div>
 </section>
@@ -472,7 +498,7 @@
     <div class="amen-grid">
       <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3 data-i18n="amen.h1">Power at every seat</h3><p data-i18n="amen.p1">Charge your laptop and phone at your desk.</p></div>
       <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M10 8h4M10 16h4"/></svg></div><h3 data-i18n="amen.h2">Drawer at every desk</h3><p data-i18n="amen.p2">Room for your books, notes and charger.</p></div>
-      <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div><h3 data-i18n="amen.h6">Wi-Fi</h3><p data-i18n="amen.p6">Included for monthly members.</p></div>
+      <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div><h3 data-i18n="amen.h6">Wi-Fi</h3><p data-i18n="amen.p6">Included for every guest.</p></div>
       <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3 data-i18n="amen.h5">Lockers</h3><p data-i18n="amen.p5">A dedicated locker for monthly members.</p></div>
       <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3 data-i18n="amen.h3">Meeting room</h3><p data-i18n="amen.p3">Book by the hour for client calls or team sessions.</p></div>
       <div class="amen"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i18n="amen.h4">Open 7 am – 10 pm</h3><p data-i18n="amen.p4">All seven days, so you can work around your schedule.</p></div>
@@ -503,7 +529,7 @@
       <details><summary data-i18n="faq.q10">Is there an age limit?</summary><p data-i18n="faq.a10">Yes. AWSM is for adults aged 18 and above. Students aged 16–17 (for example Class 12 or JEE/NEET aspirants) can join if a parent or guardian signs the consent form and membership with them and gives a copy of their own ID. We don't take members under 16. Please bring an ID showing your date of birth when you sign up. Most of our members are aspirants and professionals who need long, quiet hours, so we keep the space that way.</p></details>
       <details><summary data-i18n="faq.q2">Do I need to book in advance?</summary><p data-i18n="faq.a2">Yes. We don't take walk-ins. Please message us on WhatsApp or call before you come, so we can keep a desk ready for you. This keeps the space calm for members who are already working.</p></details>
       <details><summary data-i18n="faq.q3">Which passes include a locker?</summary><p data-i18n="faq.a3">Lockers are included with monthly passes only, with a refundable key deposit of ₹300.</p></details>
-      <details><summary data-i18n="faq.q9">Is there Wi-Fi?</summary><p data-i18n="faq.a9">Yes, for monthly members. Wi-Fi is included with both monthly plans. It is not included with the 4-hour, day, weekly or 10-day passes, so please use your own mobile data on those.</p></details>
+      <details><summary data-i18n="faq.q9">Is there Wi-Fi?</summary><p data-i18n="faq.a9">Yes. Wi-Fi is included for every guest, on every pass and plan.</p></details>
       <details><summary data-i18n="faq.q4">How do access cards work?</summary><p data-i18n="faq.a4">Weekly, 10-day and monthly members get an access card for entry. Please return it when your pass ends. If a card is lost, a replacement fee is charged for the new card.</p></details>
       <details><summary data-i18n="faq.q5">Do you offer student discounts?</summary><p data-i18n="faq.a5">Yes. A special discount is available for college students and exam aspirants aged 18+ (16–17 with a parent's consent). Bring a college ID or exam admit card, and message us on WhatsApp for the current student rates.</p></details>
       <details><summary data-i18n="faq.q6">Can I book the meeting room separately?</summary><p data-i18n="faq.a6">Yes. The reading and meeting room can be booked by the hour. Message us for rates and availability.</p></details>
@@ -531,10 +557,14 @@
         </div>
         <div class="info-item">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
-          <div><b data-i18n="contact.call">Call or WhatsApp</b><a href="tel:+919890930707">+91 98909 30707</a></div>
+          <div><b data-i18n="contact.call">Call or WhatsApp</b><a href="tel:+918976579437">+91 89765 79437</a></div>
+        </div>
+        <div class="info-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+          <div><b data-i18n="contact.alt">Backup number &amp; grievances</b><a href="tel:+919890930707">+91 98909 30707</a></div>
         </div>
         <div class="cta-row" style="margin-top:8px">
-          <a class="btn btn-dark" href="https://wa.me/919890930707?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener" data-i18n="contact.wa">Message on WhatsApp</a>
+          <a class="btn btn-dark" href="https://wa.me/918976579437?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener" data-i18n="contact.wa">Message on WhatsApp</a>
         </div>
       </div>
       <div class="map">
@@ -553,12 +583,28 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/919890930707?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<div class="float-contact" id="fc">
+<a class="call-float" href="tel:+918976579437" aria-label="Call AWSM">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+</a>
+<a class="wa-float" href="https://wa.me/918976579437?text=Hi%20AWSM%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
 </a>
+<button class="fc-toggle" type="button" aria-expanded="false" aria-controls="fc" aria-label="Contact us: call or WhatsApp">
+  <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+  <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+</button>
+</div>
 
 <script>
   try { document.getElementById('yr').textContent = new Date().getFullYear(); } catch (e) {}
+  (function () {
+    var fc = document.getElementById('fc'), t = fc.querySelector('.fc-toggle');
+    function set(open) { fc.classList.toggle('open', open); t.setAttribute('aria-expanded', open); }
+    t.addEventListener('click', function () { set(!fc.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!fc.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
   document.querySelectorAll('.topbar[data-until]').forEach(function (b) {
     if (new Date() > new Date(b.getAttribute('data-until') + 'T23:59:59+05:30')) b.remove();
   });
@@ -581,7 +627,7 @@
       'p2.h': 'कई दिनों के लिए', 'p2.sub': 'रोज़ 9 घंटे, परीक्षा की तैयारी, प्रोजेक्ट और व्यस्त हफ़्तों के लिए', 'p2.l1': 'साप्ताहिक पास', 'p2.l2': '10-दिन पास',
       'p2.note': 'सीमित समय के लिए लॉन्च कीमतें। पास की वैधता के भीतर दिनों का उपयोग करें। इसमें एक एक्सेस कार्ड शामिल है, जिसे पास ख़त्म होने पर लौटाना होगा।',
       'p3.badge': 'सीमित समय का ऑफ़र', 'p3.h': 'मासिक', 'p3.sub': '30 दिन, आपकी अपनी डेस्क', 'p3.l1': '9 घंटे / दिन', 'p3.l2': '12 घंटे / दिन',
-      'p3.note': 'सीमित समय का लॉन्च ऑफ़र। इसमें Wi-Fi, एक्सेस कार्ड और आपका अपना लॉकर शामिल है (वापसी योग्य चाबी जमा ₹300)।',
+      'p3.note': 'सीमित समय का लॉन्च ऑफ़र। इसमें एक्सेस कार्ड और आपका अपना लॉकर शामिल है (वापसी योग्य चाबी जमा ₹300)।',
       'student.tag': 'छात्र 18+', 'student.p': '<b>कॉलेज छात्रों और प्रतियोगी परीक्षा की तैयारी करने वालों के लिए विशेष छूट।</b> 18+ उम्र के लिए (16–17 साल वाले माता-पिता की सहमति से)। साइन अप करते समय कॉलेज ID या परीक्षा का एडमिट कार्ड साथ लाएँ।', 'student.a': 'छात्र दरें पूछें →',
       'spaces.eyebrow': 'हमारी जगह', 'spaces.title': 'दो कमरे, अलग-अलग तरह के फ़ोकस के लिए।',
       'cowork.h': 'को-वर्किंग एरिया', 'cowork.p': 'आठ प्रोफ़ेशनल डेस्क, हर सीट पर पावर सॉकेट और अपनी दराज़। पुरुषों और महिलाओं के लिए अलग-अलग वॉशरूम, उसी फ़्लोर पर कुछ ही कदम दूर।',
@@ -592,7 +638,7 @@
       'amen.eyebrow': 'सुविधाएँ', 'amen.title': 'काम पूरा करने के लिए ज़रूरी सब कुछ।',
       'amen.h1': 'हर सीट पर पावर', 'amen.p1': 'अपनी डेस्क पर ही लैपटॉप और फ़ोन चार्ज करें।',
       'amen.h2': 'हर डेस्क पर दराज़', 'amen.p2': 'किताबें, नोट्स और चार्जर रखने की जगह।',
-      'amen.h5': 'लॉकर', 'amen.p5': 'मासिक सदस्यों के लिए अपना लॉकर।', 'amen.h6': 'Wi-Fi', 'amen.p6': 'मासिक सदस्यों के लिए शामिल।',
+      'amen.h5': 'लॉकर', 'amen.p5': 'मासिक सदस्यों के लिए अपना लॉकर।', 'amen.h6': 'Wi-Fi', 'amen.p6': 'हर मेहमान के लिए शामिल।',
       'amen.h3': 'मीटिंग रूम', 'amen.p3': 'क्लाइंट कॉल या टीम सेशन के लिए घंटे के हिसाब से बुक करें।',
       'amen.h4': 'सुबह 7 – रात 10 बजे', 'amen.p4': 'हफ़्ते के सातों दिन, ताकि आप अपने शेड्यूल के हिसाब से काम कर सकें।',
       'steps.eyebrow': 'कैसे काम करता है', 'steps.title': 'तीन आसान कदमों में शुरू करें।',
@@ -604,7 +650,7 @@
       'faq.q10': 'क्या उम्र की कोई सीमा है?', 'faq.a10': 'हाँ। AWSM 18 साल और उससे ज़्यादा उम्र वालों के लिए है। 16–17 साल के छात्र (जैसे 12वीं या JEE/NEET की तैयारी करने वाले) तभी जुड़ सकते हैं जब माता-पिता या अभिभावक उनके साथ सहमति फ़ॉर्म और सदस्यता पर साइन करें और अपनी ID की कॉपी दें। 16 साल से कम उम्र के सदस्य हम नहीं लेते। साइन अप करते समय जन्मतिथि वाली कोई ID साथ लाएँ। हमारे ज़्यादातर सदस्य परीक्षा की तैयारी करने वाले और प्रोफ़ेशनल हैं जिन्हें लंबे, शांत घंटे चाहिए, इसलिए हम जगह को ऐसा ही रखते हैं।',
       'faq.q2': 'क्या पहले से बुक करना ज़रूरी है?', 'faq.a2': 'हाँ। बिना बुकिंग सीधे आने की सुविधा नहीं है। आने से पहले WhatsApp या कॉल करके बता दें, ताकि हम आपके लिए डेस्क तैयार रख सकें। इससे पहले से काम कर रहे सदस्यों के लिए जगह शांत रहती है।',
       'faq.q3': 'किन पास में लॉकर मिलता है?', 'faq.a3': 'लॉकर सिर्फ़ मासिक पास के साथ मिलता है, ₹300 की वापसी योग्य चाबी जमा राशि के साथ।',
-      'faq.q9': 'क्या Wi-Fi मिलता है?', 'faq.a9': 'हाँ, मासिक सदस्यों के लिए। दोनों मासिक प्लान में Wi-Fi शामिल है। 4 घंटे, डे, साप्ताहिक और 10-दिन पास में Wi-Fi शामिल नहीं है, इसलिए इनमें अपना मोबाइल डेटा इस्तेमाल करें।',
+      'faq.q9': 'क्या Wi-Fi मिलता है?', 'faq.a9': 'हाँ। हर मेहमान के लिए, हर पास और प्लान में Wi-Fi शामिल है।',
       'faq.q4': 'एक्सेस कार्ड कैसे काम करता है?', 'faq.a4': 'साप्ताहिक, 10-दिन और मासिक सदस्यों को प्रवेश के लिए एक्सेस कार्ड मिलता है। पास ख़त्म होने पर इसे लौटा दें। कार्ड खो जाने पर नए कार्ड का शुल्क लिया जाता है।',
       'faq.q5': 'क्या छात्रों को छूट मिलती है?', 'faq.a5': 'हाँ। 18+ उम्र के कॉलेज छात्रों और परीक्षा की तैयारी करने वालों के लिए विशेष छूट है (16–17 साल वाले माता-पिता की सहमति से)। कॉलेज ID या एडमिट कार्ड साथ लाएँ, और मौजूदा छात्र दरों के लिए WhatsApp पर मैसेज करें।',
       'faq.q6': 'क्या मीटिंग रूम अलग से बुक कर सकते हैं?', 'faq.a6': 'हाँ। रीडिंग और मीटिंग रूम घंटे के हिसाब से बुक किया जा सकता है। दरों और उपलब्धता के लिए हमें मैसेज करें।',
@@ -612,7 +658,7 @@
       'faq.q8': 'दोनों मासिक प्लान में क्या फ़र्क है?', 'faq.a8': 'दोनों 30 दिन के हैं। सीमित समय के लॉन्च ऑफ़र में रोज़ 9 घंटे वाला प्लान ₹3,000 (आमतौर पर ₹4,000) और रोज़ 12 घंटे वाला प्लान ₹3,500 (आमतौर पर ₹5,000) का है।',
       'contact.eyebrow': 'हमसे मिलें', 'contact.title': 'आने से पहले डेस्क या मीटिंग रूम बुक करें।',
       'contact.address': 'पता', 'contact.directions': 'रास्ता देखें →', 'contact.hours': 'खुलने का समय', 'contact.hoursVal': 'सुबह 7:00 – रात 10:00<br>हफ़्ते के सातों दिन खुला',
-      'contact.call': 'कॉल या WhatsApp करें', 'contact.wa': 'WhatsApp पर मैसेज करें', 'contact.map': 'Google Maps में खोलें ↗'
+      'contact.call': 'कॉल या WhatsApp करें', 'contact.alt': 'बैकअप नंबर और शिकायत','contact.wa': 'WhatsApp पर मैसेज करें', 'contact.map': 'Google Maps में खोलें ↗'
     },
     mr: {
       'nav.pricing': 'दर', 'nav.spaces': 'जागा', 'nav.gallery': 'गॅलरी', 'nav.faq': 'प्रश्नोत्तरे', 'nav.contact': 'संपर्क', 'nav.book': 'बुक करा',
@@ -626,7 +672,7 @@
       'p2.h': 'अनेक दिवसांसाठी', 'p2.sub': 'रोज 9 तास, परीक्षेची तयारी, प्रोजेक्ट्स आणि व्यस्त आठवड्यांसाठी', 'p2.l1': 'साप्ताहिक पास', 'p2.l2': '10-दिवसांचा पास',
       'p2.note': 'मर्यादित काळासाठी लाँच दर. पासच्या वैधतेमध्ये दिवस वापरा. यात एक ॲक्सेस कार्ड मिळते, जे पास संपल्यावर परत करावे लागेल.',
       'p3.badge': 'मर्यादित काळाची ऑफर', 'p3.h': 'मासिक', 'p3.sub': '30 दिवस, तुमचा नेहमीचा डेस्क', 'p3.l1': '9 तास / दिवस', 'p3.l2': '12 तास / दिवस',
-      'p3.note': 'मर्यादित काळाची लाँच ऑफर. यात Wi-Fi, ॲक्सेस कार्ड आणि तुमचा स्वतःचा लॉकर समाविष्ट आहे (परत मिळणारी चावी अनामत ₹300).',
+      'p3.note': 'मर्यादित काळाची लाँच ऑफर. यात ॲक्सेस कार्ड आणि तुमचा स्वतःचा लॉकर समाविष्ट आहे (परत मिळणारी चावी अनामत ₹300).',
       'student.tag': 'विद्यार्थी 18+', 'student.p': '<b>कॉलेज विद्यार्थी आणि स्पर्धा परीक्षांची तयारी करणाऱ्यांसाठी खास सवलत.</b> 18+ वयासाठी (16–17 वर्षांचे पालकांच्या संमतीने). साइन अप करताना कॉलेज ID किंवा परीक्षेचे ॲडमिट कार्ड सोबत आणा.', 'student.a': 'विद्यार्थी दर विचारा →',
       'spaces.eyebrow': 'आमची जागा', 'spaces.title': 'दोन खोल्या, वेगवेगळ्या प्रकारच्या फोकससाठी.',
       'cowork.h': 'को-वर्किंग एरिया', 'cowork.p': 'आठ प्रोफेशनल डेस्क, प्रत्येक सीटवर पॉवर सॉकेट आणि स्वतःचा ड्रॉवर. पुरुष आणि महिलांसाठी वेगळी वॉशरूम्स, त्याच मजल्यावर काही पावलांवर.',
@@ -637,7 +683,7 @@
       'amen.eyebrow': 'सुविधा', 'amen.title': 'काम पूर्ण करण्यासाठी लागणारे सर्व काही.',
       'amen.h1': 'प्रत्येक सीटवर पॉवर', 'amen.p1': 'तुमच्या डेस्कवरच लॅपटॉप आणि फोन चार्ज करा.',
       'amen.h2': 'प्रत्येक डेस्कला ड्रॉवर', 'amen.p2': 'पुस्तके, नोट्स आणि चार्जर ठेवण्यासाठी जागा.',
-      'amen.h5': 'लॉकर', 'amen.p5': 'मासिक सदस्यांसाठी स्वतःचा लॉकर.', 'amen.h6': 'Wi-Fi', 'amen.p6': 'मासिक सदस्यांसाठी समाविष्ट.',
+      'amen.h5': 'लॉकर', 'amen.p5': 'मासिक सदस्यांसाठी स्वतःचा लॉकर.', 'amen.h6': 'Wi-Fi', 'amen.p6': 'प्रत्येक पाहुण्यासाठी समाविष्ट.',
       'amen.h3': 'मीटिंग रूम', 'amen.p3': 'क्लायंट कॉल किंवा टीम सेशनसाठी तासाच्या हिशोबाने बुक करा.',
       'amen.h4': 'सकाळी 7 – रात्री 10', 'amen.p4': 'आठवड्याचे सातही दिवस, म्हणजे तुम्ही तुमच्या वेळापत्रकानुसार काम करू शकता.',
       'steps.eyebrow': 'हे कसे चालते', 'steps.title': 'तीन सोप्या पायऱ्यांत सुरुवात करा.',
@@ -649,7 +695,7 @@
       'faq.q10': 'वयाची काही मर्यादा आहे का?', 'faq.a10': 'हो. AWSM 18 आणि त्याहून अधिक वयाच्या व्यक्तींसाठी आहे. 16–17 वर्षांचे विद्यार्थी (उदा. 12वी किंवा JEE/NEET ची तयारी करणारे) पालक किंवा संरक्षकांनी त्यांच्यासोबत संमतीपत्र आणि सदस्यत्वावर सही केल्यास आणि स्वतःच्या ID ची प्रत दिल्यास सामील होऊ शकतात. 16 वर्षांखालील सदस्य आम्ही घेत नाही. साइन अप करताना जन्मतारीख असलेले ID सोबत आणा. आमचे बहुतेक सदस्य परीक्षांची तयारी करणारे आणि प्रोफेशनल्स आहेत ज्यांना दीर्घ, शांत वेळ हवा असतो, म्हणून आम्ही जागा तशीच ठेवतो.',
       'faq.q2': 'आधी बुकिंग करणे आवश्यक आहे का?', 'faq.a2': 'हो. बुकिंगशिवाय थेट प्रवेश नाही. येण्यापूर्वी WhatsApp किंवा कॉल करून कळवा, म्हणजे आम्ही तुमच्यासाठी डेस्क तयार ठेवू. यामुळे आधीपासून काम करणाऱ्या सदस्यांसाठी जागा शांत राहते.',
       'faq.q3': 'कोणत्या पाससोबत लॉकर मिळतो?', 'faq.a3': 'लॉकर फक्त मासिक पाससोबत मिळतो, ₹300 च्या परत मिळणाऱ्या चावी अनामतीसह.',
-      'faq.q9': 'Wi-Fi मिळते का?', 'faq.a9': 'हो, मासिक सदस्यांसाठी. दोन्ही मासिक प्लॅनमध्ये Wi-Fi समाविष्ट आहे. 4 तास, डे, साप्ताहिक आणि 10-दिवसांच्या पासमध्ये Wi-Fi समाविष्ट नाही, त्यामुळे त्यांसाठी तुमचा मोबाइल डेटा वापरा.',
+      'faq.q9': 'Wi-Fi मिळते का?', 'faq.a9': 'हो. प्रत्येक पाहुण्यासाठी, सर्व पास आणि प्लॅनमध्ये Wi-Fi समाविष्ट आहे.',
       'faq.q4': 'ॲक्सेस कार्ड कसे काम करते?', 'faq.a4': 'साप्ताहिक, 10-दिवसांच्या आणि मासिक सदस्यांना प्रवेशासाठी ॲक्सेस कार्ड मिळते. पास संपल्यावर ते परत करा. कार्ड हरवल्यास नवीन कार्डचे शुल्क आकारले जाते.',
       'faq.q5': 'विद्यार्थ्यांना सवलत मिळते का?', 'faq.a5': 'हो. 18+ वयाचे कॉलेज विद्यार्थी आणि परीक्षांची तयारी करणाऱ्यांसाठी खास सवलत आहे (16–17 वर्षांचे पालकांच्या संमतीने). कॉलेज ID किंवा ॲडमिट कार्ड सोबत आणा, आणि सध्याच्या विद्यार्थी दरांसाठी WhatsApp वर मेसेज करा.',
       'faq.q6': 'मीटिंग रूम वेगळी बुक करता येते का?', 'faq.a6': 'हो. रीडिंग आणि मीटिंग रूम तासाच्या हिशोबाने बुक करता येते. दर आणि उपलब्धतेसाठी आम्हाला मेसेज करा.',
@@ -657,7 +703,7 @@
       'faq.q8': 'दोन्ही मासिक प्लॅनमध्ये काय फरक आहे?', 'faq.a8': 'दोन्ही 30 दिवसांचे आहेत. मर्यादित काळाच्या लाँच ऑफरमध्ये रोज 9 तासांचा प्लॅन ₹3,000 (साधारणपणे ₹4,000) आणि रोज 12 तासांचा प्लॅन ₹3,500 (साधारणपणे ₹5,000) आहे.',
       'contact.eyebrow': 'आम्हाला भेटा', 'contact.title': 'येण्यापूर्वी डेस्क किंवा मीटिंग रूम बुक करा.',
       'contact.address': 'पत्ता', 'contact.directions': 'मार्ग पहा →', 'contact.hours': 'वेळ', 'contact.hoursVal': 'सकाळी 7:00 – रात्री 10:00<br>आठवड्याचे सातही दिवस सुरू',
-      'contact.call': 'कॉल किंवा WhatsApp करा', 'contact.wa': 'WhatsApp वर मेसेज करा', 'contact.map': 'Google Maps मध्ये उघडा ↗'
+      'contact.call': 'कॉल किंवा WhatsApp करा', 'contact.alt': 'बॅकअप नंबर आणि तक्रार','contact.wa': 'WhatsApp वर मेसेज करा', 'contact.map': 'Google Maps मध्ये उघडा ↗'
     },
     hl: {
       'nav.pricing': 'Rates', 'nav.spaces': 'Jagah', 'nav.gallery': 'Photos', 'nav.faq': 'Sawaal', 'nav.contact': 'Contact', 'nav.book': 'Book karein',
@@ -671,7 +717,7 @@
       'p2.h': 'Multi-day', 'p2.sub': 'Roz 9 ghante, exam prep, projects aur busy hafton ke liye', 'p2.l1': 'Weekly pass', 'p2.l2': '10-day pass',
       'p2.note': 'Limited time ke liye launch prices. Pass ki validity ke andar din use karein. Ek access card milega, jo pass khatam hone par wapas karna hoga.',
       'p3.badge': 'LIMITED-TIME OFFER', 'p3.h': 'Monthly', 'p3.sub': '30 din, aapki regular desk', 'p3.l1': '9 ghante / din', 'p3.l2': '12 ghante / din',
-      'p3.note': 'Limited time ka launch offer. Wi-Fi, access card aur dedicated locker included hai (refundable key deposit ₹300).',
+      'p3.note': 'Limited time ka launch offer. Access card aur dedicated locker included hai (refundable key deposit ₹300).',
       'student.tag': 'STUDENTS 18+', 'student.p': '<b>College students aur exam aspirants ke liye special discount.</b> 18+ ke liye (16–17 saal wale parents ki consent se). Sign up karte waqt college ID ya exam admit card saath laayein.', 'student.a': 'Student rates poochein →',
       'spaces.eyebrow': 'Hamari jagah', 'spaces.title': 'Do rooms, alag-alag tarah ke focus ke liye.',
       'cowork.h': 'Co-working area', 'cowork.p': 'Aath professional desks, har seat pe power socket aur apna drawer. Gents aur ladies ke liye alag washroom, usi floor pe bas kuch kadam door.',
@@ -682,7 +728,7 @@
       'amen.eyebrow': 'Facilities', 'amen.title': 'Kaam ke liye zaroori sab kuch, yahin.',
       'amen.h1': 'Har seat pe power', 'amen.p1': 'Apni desk pe hi laptop aur phone charge karein.',
       'amen.h2': 'Har desk pe drawer', 'amen.p2': 'Books, notes aur charger rakhne ki jagah.',
-      'amen.h5': 'Lockers', 'amen.p5': 'Monthly members ke liye apna locker.', 'amen.h6': 'Wi-Fi', 'amen.p6': 'Monthly members ke liye included.',
+      'amen.h5': 'Lockers', 'amen.p5': 'Monthly members ke liye apna locker.', 'amen.h6': 'Wi-Fi', 'amen.p6': 'Har guest ke liye included.',
       'amen.h3': 'Meeting room', 'amen.p3': 'Client calls ya team sessions ke liye ghante ke hisaab se book karein.',
       'amen.h4': 'Subah 7 – raat 10 baje', 'amen.p4': 'Hafte ke saaton din, taaki aap apne schedule ke hisaab se kaam kar sakein.',
       'steps.eyebrow': 'Kaise kaam karta hai', 'steps.title': 'Teen steps mein kaam shuru karein.',
@@ -694,7 +740,7 @@
       'faq.q10': 'Kya koi age limit hai?', 'faq.a10': 'Haan. AWSM 18 saal aur usse upar walon ke liye hai. 16–17 saal ke students (jaise 12th ya JEE/NEET aspirants) tabhi join kar sakte hain jab parent ya guardian unke saath consent form aur membership pe sign karein aur apni ID ki copy dein. 16 saal se kam umar ke members hum nahi lete. Sign up karte waqt date of birth wali ID saath laayein. Hamare zyaadatar members aspirants aur professionals hain jinhe lambe, shaant ghante chahiye, isliye hum jagah ko waisa hi rakhte hain.',
       'faq.q2': 'Kya pehle se book karna zaroori hai?', 'faq.a2': 'Haan. Bina booking seedha entry nahi hai. Aane se pehle WhatsApp ya call karke bata dein, taaki hum aapke liye desk ready rakh sakein. Isse pehle se kaam kar rahe members ke liye jagah shaant rehti hai.',
       'faq.q3': 'Kis pass mein locker milta hai?', 'faq.a3': 'Locker sirf monthly pass ke saath milta hai, ₹300 ke refundable key deposit ke saath.',
-      'faq.q9': 'Kya Wi-Fi milta hai?', 'faq.a9': 'Haan, monthly members ke liye. Dono monthly plans mein Wi-Fi included hai. 4-hour, day, weekly aur 10-day pass mein Wi-Fi nahi hai, toh unmein apna mobile data use karein.',
+      'faq.q9': 'Kya Wi-Fi milta hai?', 'faq.a9': 'Haan. Har guest ke liye, har pass aur plan mein Wi-Fi included hai.',
       'faq.q4': 'Access card kaise kaam karta hai?', 'faq.a4': 'Weekly, 10-day aur monthly members ko entry ke liye access card milta hai. Pass khatam hone par ise wapas kar dein. Card kho jaaye toh naye card ka charge lagta hai.',
       'faq.q5': 'Kya students ko discount milta hai?', 'faq.a5': 'Haan. 18+ college students aur exam aspirants ke liye special discount hai (16–17 saal wale parents ki consent se). College ID ya admit card saath laayein, aur current student rates ke liye WhatsApp pe message karein.',
       'faq.q6': 'Kya meeting room alag se book kar sakte hain?', 'faq.a6': 'Haan. Reading aur meeting room ghante ke hisaab se book ho sakta hai. Rates aur availability ke liye humein message karein.',
@@ -702,7 +748,7 @@
       'faq.q8': 'Dono monthly plans mein kya farak hai?', 'faq.a8': 'Dono 30 din ke hain. Limited-time launch offer mein roz 9 ghante wala plan ₹3,000 (normally ₹4,000) aur roz 12 ghante wala plan ₹3,500 (normally ₹5,000) ka hai.',
       'contact.eyebrow': 'Milne aaiye', 'contact.title': 'Aane se pehle desk ya meeting room book karein.',
       'contact.address': 'Address', 'contact.directions': 'Raasta dekhein →', 'contact.hours': 'Timing', 'contact.hoursVal': 'Subah 7:00 – raat 10:00<br>Hafte ke saaton din khula',
-      'contact.call': 'Call ya WhatsApp karein', 'contact.wa': 'WhatsApp pe message karein', 'contact.map': 'Google Maps mein kholein ↗'
+      'contact.call': 'Call ya WhatsApp karein', 'contact.alt': 'Backup number aur shikayat','contact.wa': 'WhatsApp pe message karein', 'contact.map': 'Google Maps mein kholein ↗'
     }
   };
   var HTML_LANG = { en: 'en', hi: 'hi', mr: 'mr', hl: 'hi-Latn' };
