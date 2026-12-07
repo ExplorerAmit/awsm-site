@@ -183,8 +183,7 @@ Files in `signage-cutout/`: the m and dot are cut away from the tile so the surf
 - What: a quiet co-working space and reading room
 - Where: Office 212, 2nd Floor, Corner Stone, Near Yogidham, Kalyan West, Maharashtra 421301
 - Hours: 7:00 am – 10:00 pm, all 7 days
-- Phone / WhatsApp (primary, for bookings and enquiries): +91 89765 79437
-- Alternate contact number: +91 98909 30707 (always label it "Alternate contact number"; never show it as the main contact)
+- Phone / WhatsApp (the only contact number, for calls, bookings and enquiries): +91 98909 30707
 - Map: https://maps.app.goo.gl/SVDUFAnnZykLd4G38
 - Tone: calm, friendly, focused, clear. No hype, no exclamation-mark marketing.
 - Check prices and offers with the owner before publishing; they change.
