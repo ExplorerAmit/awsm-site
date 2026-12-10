@@ -205,6 +205,15 @@
   .plan .note { margin-top: auto; padding-top: 18px; font-size: 13px; color: var(--muted); }
   .plan.featured .note { color: rgba(255,255,255,.65); }
   @media (max-width: 920px) { .pricing-grid { grid-template-columns: 1fr; } }
+  /* Meeting room: full-width card under the three passes */
+  .plan.wide { margin-top: 20px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px 48px; align-items: start; }
+  .plan.wide .rows { grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  .plan.wide .row:nth-child(2) { border-top: 0; }
+  .plan.wide .note { padding-top: 4px; }
+  .plan .more, details p a { color: var(--accent-ink); font-weight: 600; }
+  .plan .more { display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: none; }
+  @media (max-width: 920px) { .plan.wide { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .plan.wide .rows { grid-template-columns: 1fr; } .plan.wide .row:nth-child(2) { border-top: 1px dashed var(--line); } }
 
   /* Spaces */
   .spaces { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -281,6 +290,8 @@
   footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   footer .logo { font-size: 21px; }
   footer .logo svg { width: 30px; height: 30px; }
+  footer a:not(.logo) { text-decoration: none; }
+  footer a:not(.logo):hover { color: #fff; }
 
   /* One-liners between sections (kept as written in every language) */
   .quip { padding: 34px 0; background: var(--accent-tint); border-top: 1px solid var(--accent-tint-line); border-bottom: 1px solid var(--accent-tint-line); text-align: center; }
@@ -429,6 +440,21 @@
         <div class="note" data-i18n="p3.note">Launch offer for a limited time. Includes an access card and a dedicated locker (refundable key deposit ₹300).</div>
       </div>
     </div>
+
+    <div class="plan wide">
+      <div>
+        <h3 data-i18n="m.h">Meeting room</h3>
+        <div class="plan-sub" data-i18n="m.sub">Up to 10 people · prices include GST</div>
+        <div class="note" data-i18n="m.note">Launch prices for a limited time. Monthly members get 10% off and can book for just 1 hour. 50% advance to confirm.</div>
+        <a class="more" href="rules.html" data-i18n="m.a">Booking terms and house rules →</a>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="label" data-i18n="m.l1">Per hour (2-hour minimum)</span><span class="amt"><s class="was">₹500</s>₹300</span></div>
+        <div class="row"><span class="label" data-i18n="m.l2">4 hours</span><span class="amt"><s class="was">₹1,200</s>₹1,000</span></div>
+        <div class="row"><span class="label" data-i18n="m.l3">9 hours</span><span class="amt"><s class="was">₹2,700</s>₹2,200</span></div>
+        <div class="row"><span class="label" data-i18n="m.l4">Early or late slot, per hour (7–9 am, 8–10 pm)</span><span class="amt"><s class="was">₹400</s>₹200</span></div>
+      </div>
+    </div>
     <p class="student-quip" lang="hi-Latn"><span class="quip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="m8 3 4 4 4-4"/></svg></span><span>Ghar pe padhai = 10 minute padhai, 50 minute TV, fridge aur bed.</span></p>
     <div class="student-note">
       <span class="tag" data-i18n="student.tag">STUDENTS 18+</span>
@@ -524,7 +550,9 @@
       <details><summary data-i18n="faq.q9">Is there Wi-Fi?</summary><p data-i18n="faq.a9">Yes. Wi-Fi is included for every guest, on every pass and plan.</p></details>
       <details><summary data-i18n="faq.q4">How do access cards work?</summary><p data-i18n="faq.a4">Weekly, 10-day and monthly members get an access card for entry. Please return it when your pass ends. If a card is lost, a replacement fee is charged for the new card.</p></details>
       <details><summary data-i18n="faq.q5">Do you offer student discounts?</summary><p data-i18n="faq.a5">Yes. A special discount is available for college students and exam aspirants aged 18+ (16–17 with a parent's consent). Bring a college ID or exam admit card, and message us on WhatsApp for the current student rates.</p></details>
-      <details><summary data-i18n="faq.q6">Can I book the meeting room separately?</summary><p data-i18n="faq.a6">Yes. The reading and meeting room can be booked by the hour. Message us for rates and availability.</p></details>
+      <details><summary data-i18n="faq.q6">Can I book the meeting room separately?</summary><p data-i18n="faq.a6">Yes. For meetings the room seats up to 10 people and is booked by the hour. During our launch offer: ₹300 an hour (2-hour minimum), ₹1,000 for 4 hours, ₹2,200 for 9 hours. Prices include GST. The full terms are on our <a href="rules.html">house rules</a> page.</p></details>
+      <details><summary data-i18n="faq.q11">Can I bring a visitor?</summary><p data-i18n="faq.a11">Yes, but there's no lobby or waiting area, so everyone who comes inside pays. A visitor pays the same as a desk, ₹100 for 4 hours, and keeps to the quiet rules. If you need to talk, book the meeting room. Dropping off or picking up at the door is free.</p></details>
+      <details><summary data-i18n="faq.q12">Can children come to a meeting?</summary><p data-i18n="faq.a12">Under-18s can attend a meeting-room booking only with the adult who booked it. Please tell us in advance. Entry is at the management's discretion.</p></details>
       <details><summary data-i18n="faq.q7">Is there a washroom I can use?</summary><p data-i18n="faq.a7">Yes. Separate washrooms for men and women are available on the same floor, just a few steps from our office.</p></details>
       <details><summary data-i18n="faq.q8">What's the difference between the two monthly plans?</summary><p data-i18n="faq.a8">Both run for 30 days. The 9-hours-a-day plan is ₹3,000 (usually ₹4,000) and the 12-hours-a-day plan is ₹3,500 (usually ₹5,000) during our limited-time launch offer.</p></details>
     </div>
@@ -567,6 +595,7 @@
   <div class="wrap">
     <a href="#top" class="logo" aria-label="awsm.im home"><svg aria-hidden="true"><use href="#awsm-mark"/></svg><span>awsm<span class="tld">.im</span></span></a>
     <span lang="en">Not an office. Not your home. Just AWSM.</span>
+    <a href="rules.html" data-i18n="foot.rules">House rules</a>
     <span>© <span id="yr">2026</span> AWSM · Kalyan West</span>
   </div>
 </footer>
@@ -641,7 +670,11 @@
       'faq.q9': 'क्या Wi-Fi मिलता है?', 'faq.a9': 'हाँ। हर मेहमान के लिए, हर पास और प्लान में Wi-Fi शामिल है।',
       'faq.q4': 'एक्सेस कार्ड कैसे काम करता है?', 'faq.a4': 'साप्ताहिक, 10-दिन और मासिक सदस्यों को प्रवेश के लिए एक्सेस कार्ड मिलता है। पास ख़त्म होने पर इसे लौटा दें। कार्ड खो जाने पर नए कार्ड का शुल्क लिया जाता है।',
       'faq.q5': 'क्या छात्रों को छूट मिलती है?', 'faq.a5': 'हाँ। 18+ उम्र के कॉलेज छात्रों और परीक्षा की तैयारी करने वालों के लिए विशेष छूट है (16–17 साल वाले माता-पिता की सहमति से)। कॉलेज ID या एडमिट कार्ड साथ लाएँ, और मौजूदा छात्र दरों के लिए WhatsApp पर मैसेज करें।',
-      'faq.q6': 'क्या मीटिंग रूम अलग से बुक कर सकते हैं?', 'faq.a6': 'हाँ। रीडिंग और मीटिंग रूम घंटे के हिसाब से बुक किया जा सकता है। दरों और उपलब्धता के लिए हमें मैसेज करें।',
+      'faq.q6': 'क्या मीटिंग रूम अलग से बुक कर सकते हैं?', 'faq.a6': 'हाँ। मीटिंग के लिए यह कमरा 10 लोगों तक के लिए है और घंटे के हिसाब से बुक होता है। लॉन्च ऑफ़र में: ₹300 प्रति घंटा (कम से कम 2 घंटे), 4 घंटे के ₹1,000, 9 घंटे के ₹2,200। कीमतों में GST शामिल है। पूरी शर्तें <a href="rules.html">नियम</a> पेज पर हैं।',
+      'faq.q11': 'क्या किसी मेहमान को साथ ला सकते हैं?', 'faq.a11': 'हाँ, लेकिन यहाँ कोई लॉबी या वेटिंग एरिया नहीं है, इसलिए अंदर आने वाले हर व्यक्ति को शुल्क देना होता है। मेहमान का शुल्क डेस्क जितना ही है, 4 घंटे के ₹100, और उन्हें शांति के नियम मानने होंगे। बात करनी हो तो मीटिंग रूम बुक करें। दरवाज़े पर छोड़ने या लेने आने का कोई शुल्क नहीं है।',
+      'faq.q12': 'क्या बच्चे मीटिंग में आ सकते हैं?', 'faq.a12': '18 साल से कम उम्र के बच्चे मीटिंग रूम बुकिंग में सिर्फ़ उसी वयस्क के साथ आ सकते हैं जिसने बुकिंग की है। कृपया पहले से बताएँ। प्रवेश का निर्णय प्रबंधन का होगा।',
+      'm.h': 'मीटिंग रूम', 'm.sub': '10 लोगों तक · कीमतों में GST शामिल', 'm.l1': 'प्रति घंटा (कम से कम 2 घंटे)', 'm.l2': '4 घंटे', 'm.l3': '9 घंटे', 'm.l4': 'सुबह जल्दी या देर शाम, प्रति घंटा (सुबह 7–9, रात 8–10)',
+      'm.note': 'सीमित समय के लिए लॉन्च कीमतें। मासिक सदस्यों को 10% छूट मिलती है और वे सिर्फ़ 1 घंटे के लिए भी बुक कर सकते हैं। बुकिंग पक्की करने के लिए 50% अग्रिम।', 'm.a': 'बुकिंग की शर्तें और नियम →', 'foot.rules': 'नियम',
       'faq.q7': 'क्या वॉशरूम की सुविधा है?', 'faq.a7': 'हाँ। पुरुषों और महिलाओं के लिए अलग-अलग वॉशरूम उसी फ़्लोर पर, हमारे ऑफ़िस से कुछ ही कदम दूर हैं।',
       'faq.q8': 'दोनों मासिक प्लान में क्या फ़र्क है?', 'faq.a8': 'दोनों 30 दिन के हैं। सीमित समय के लॉन्च ऑफ़र में रोज़ 9 घंटे वाला प्लान ₹3,000 (आमतौर पर ₹4,000) और रोज़ 12 घंटे वाला प्लान ₹3,500 (आमतौर पर ₹5,000) का है।',
       'contact.eyebrow': 'हमसे मिलें', 'contact.title': 'आने से पहले डेस्क या मीटिंग रूम बुक करें।',
@@ -686,7 +719,11 @@
       'faq.q9': 'Wi-Fi मिळते का?', 'faq.a9': 'हो. प्रत्येक पाहुण्यासाठी, सर्व पास आणि प्लॅनमध्ये Wi-Fi समाविष्ट आहे.',
       'faq.q4': 'ॲक्सेस कार्ड कसे काम करते?', 'faq.a4': 'साप्ताहिक, 10-दिवसांच्या आणि मासिक सदस्यांना प्रवेशासाठी ॲक्सेस कार्ड मिळते. पास संपल्यावर ते परत करा. कार्ड हरवल्यास नवीन कार्डचे शुल्क आकारले जाते.',
       'faq.q5': 'विद्यार्थ्यांना सवलत मिळते का?', 'faq.a5': 'हो. 18+ वयाचे कॉलेज विद्यार्थी आणि परीक्षांची तयारी करणाऱ्यांसाठी खास सवलत आहे (16–17 वर्षांचे पालकांच्या संमतीने). कॉलेज ID किंवा ॲडमिट कार्ड सोबत आणा, आणि सध्याच्या विद्यार्थी दरांसाठी WhatsApp वर मेसेज करा.',
-      'faq.q6': 'मीटिंग रूम वेगळी बुक करता येते का?', 'faq.a6': 'हो. रीडिंग आणि मीटिंग रूम तासाच्या हिशोबाने बुक करता येते. दर आणि उपलब्धतेसाठी आम्हाला मेसेज करा.',
+      'faq.q6': 'मीटिंग रूम वेगळी बुक करता येते का?', 'faq.a6': 'हो. मीटिंगसाठी ही खोली 10 लोकांपर्यंत आहे आणि तासाच्या हिशोबाने बुक होते. लाँच ऑफरमध्ये: प्रति तास ₹300 (किमान 2 तास), 4 तासांसाठी ₹1,000, 9 तासांसाठी ₹2,200. दरांमध्ये GST समाविष्ट आहे. संपूर्ण अटी <a href="rules.html">नियम</a> पानावर आहेत.',
+      'faq.q11': 'पाहुण्याला सोबत आणता येते का?', 'faq.a11': 'हो, पण इथे लॉबी किंवा वेटिंग एरिया नाही, म्हणून आत येणाऱ्या प्रत्येकाला शुल्क द्यावे लागते. पाहुण्याचे शुल्क डेस्कइतकेच आहे, 4 तासांसाठी ₹100, आणि त्यांनी शांततेचे नियम पाळायचे. बोलायचे असल्यास मीटिंग रूम बुक करा. दारापाशी सोडायला किंवा घ्यायला येण्यासाठी कोणतेही शुल्क नाही.',
+      'faq.q12': 'मुले मीटिंगला येऊ शकतात का?', 'faq.a12': '18 वर्षांखालील मुले मीटिंग रूम बुकिंगमध्ये फक्त बुकिंग करणाऱ्या प्रौढ व्यक्तीसोबतच येऊ शकतात. कृपया आधी कळवा. प्रवेशाचा निर्णय व्यवस्थापनाचा असेल.',
+      'm.h': 'मीटिंग रूम', 'm.sub': '10 लोकांपर्यंत · दरांमध्ये GST समाविष्ट', 'm.l1': 'प्रति तास (किमान 2 तास)', 'm.l2': '4 तास', 'm.l3': '9 तास', 'm.l4': 'सकाळी लवकर किंवा रात्री उशिरा, प्रति तास (सकाळी 7–9, रात्री 8–10)',
+      'm.note': 'मर्यादित काळासाठी लाँच दर. मासिक सदस्यांना 10% सवलत मिळते आणि ते फक्त 1 तासासाठीही बुक करू शकतात. बुकिंग निश्चित करण्यासाठी 50% आगाऊ रक्कम.', 'm.a': 'बुकिंगच्या अटी आणि नियम →', 'foot.rules': 'नियम',
       'faq.q7': 'वॉशरूमची सोय आहे का?', 'faq.a7': 'हो. पुरुष आणि महिलांसाठी वेगळी वॉशरूम्स त्याच मजल्यावर, आमच्या ऑफिसपासून काही पावलांवर आहेत.',
       'faq.q8': 'दोन्ही मासिक प्लॅनमध्ये काय फरक आहे?', 'faq.a8': 'दोन्ही 30 दिवसांचे आहेत. मर्यादित काळाच्या लाँच ऑफरमध्ये रोज 9 तासांचा प्लॅन ₹3,000 (साधारणपणे ₹4,000) आणि रोज 12 तासांचा प्लॅन ₹3,500 (साधारणपणे ₹5,000) आहे.',
       'contact.eyebrow': 'आम्हाला भेटा', 'contact.title': 'येण्यापूर्वी डेस्क किंवा मीटिंग रूम बुक करा.',
@@ -731,7 +768,11 @@
       'faq.q9': 'Kya Wi-Fi milta hai?', 'faq.a9': 'Haan. Har guest ke liye, har pass aur plan mein Wi-Fi included hai.',
       'faq.q4': 'Access card kaise kaam karta hai?', 'faq.a4': 'Weekly, 10-day aur monthly members ko entry ke liye access card milta hai. Pass khatam hone par ise wapas kar dein. Card kho jaaye toh naye card ka charge lagta hai.',
       'faq.q5': 'Kya students ko discount milta hai?', 'faq.a5': 'Haan. 18+ college students aur exam aspirants ke liye special discount hai (16–17 saal wale parents ki consent se). College ID ya admit card saath laayein, aur current student rates ke liye WhatsApp pe message karein.',
-      'faq.q6': 'Kya meeting room alag se book kar sakte hain?', 'faq.a6': 'Haan. Reading aur meeting room ghante ke hisaab se book ho sakta hai. Rates aur availability ke liye humein message karein.',
+      'faq.q6': 'Kya meeting room alag se book kar sakte hain?', 'faq.a6': 'Haan. Meeting ke liye yeh room 10 logon tak ke liye hai aur ghante ke hisaab se book hota hai. Launch offer mein: ₹300 per ghanta (kam se kam 2 ghante), 4 ghante ke ₹1,000, 9 ghante ke ₹2,200. Prices mein GST included hai. Poori terms <a href="rules.html">house rules</a> page pe hain.',
+      'faq.q11': 'Kya kisi guest ko saath la sakte hain?', 'faq.a11': 'Haan, lekin yahan koi lobby ya waiting area nahi hai, isliye andar aane wale har vyakti ko charge dena hota hai. Guest ka charge desk jitna hi hai, 4 ghante ke ₹100, aur unhe shaanti ke rules maanne honge. Baat karni ho toh meeting room book karein. Darwaze pe chhodne ya lene aane ka koi charge nahi hai.',
+      'faq.q12': 'Kya bachche meeting mein aa sakte hain?', 'faq.a12': '18 saal se kam umar ke bachche meeting room booking mein sirf usi adult ke saath aa sakte hain jisne booking ki hai. Please pehle se batayein. Entry ka faisla management ka hoga.',
+      'm.h': 'Meeting room', 'm.sub': '10 logon tak · prices mein GST included', 'm.l1': 'Per ghanta (kam se kam 2 ghante)', 'm.l2': '4 ghante', 'm.l3': '9 ghante', 'm.l4': 'Early ya late slot, per ghanta (subah 7–9, raat 8–10)',
+      'm.note': 'Limited time ke liye launch prices. Monthly members ko 10% off milta hai aur woh sirf 1 ghante ke liye bhi book kar sakte hain. Booking confirm karne ke liye 50% advance.', 'm.a': 'Booking terms aur rules →', 'foot.rules': 'House rules',
       'faq.q7': 'Kya washroom ki suvidha hai?', 'faq.a7': 'Haan. Gents aur ladies ke liye alag washroom usi floor pe hain, hamare office se bas kuch kadam door.',
       'faq.q8': 'Dono monthly plans mein kya farak hai?', 'faq.a8': 'Dono 30 din ke hain. Limited-time launch offer mein roz 9 ghante wala plan ₹3,000 (normally ₹4,000) aur roz 12 ghante wala plan ₹3,500 (normally ₹5,000) ka hai.',
       'contact.eyebrow': 'Milne aaiye', 'contact.title': 'Aane se pehle desk ya meeting room book karein.',
