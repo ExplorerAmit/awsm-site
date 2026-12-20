@@ -29,10 +29,17 @@
 
 ## Meeting room (10 at the table, up to 20 with extra chairs along the sides and back; launch offer; prices include GST)
 
-- Per hour: ₹300 (regular ₹500), 2-hour minimum; monthly members can book 1 hour
-- 4 hours: ₹1,000 (regular ₹1,200)
-- 9 hours: ₹2,200 (regular ₹2,700)
-- Early or late slot (7–9 am, 8–10 pm): ₹200 an hour (regular ₹400)
+- The price depends on group size and covers everyone in the group; if more people arrive than booked, the 11–20 people price applies
+- Up to 10 people (at the table):
+  - Per hour: ₹300 (regular ₹500), 2-hour minimum; monthly members can book 1 hour
+  - 4 hours: ₹1,000 (regular ₹1,200)
+  - 9 hours: ₹2,200 (regular ₹2,700)
+  - Early or late slot (7–9 am, 8–10 pm): ₹200 an hour (regular ₹400)
+- 11–20 people (extra chairs):
+  - Per hour: ₹500, 2-hour minimum
+  - 4 hours: ₹1,800
+  - 9 hours: ₹4,000
+  - Early or late slot (7–9 am, 8–10 pm): ₹350 an hour
 - Monthly members: 10% off; one discount per booking
 - 50% advance to book; full refund if cancelled 24+ hours ahead
 - Full booking terms: https://awsm.im/rules.html

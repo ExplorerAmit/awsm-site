@@ -95,6 +95,8 @@
   td:first-child small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
   td.was { color: var(--muted); font-weight: 500; font-size: 17px; text-decoration: line-through; text-decoration-thickness: 2px; }
   td.now { color: var(--ink); }
+  .block h3.tier { font-size: 18px; margin: 24px 0 0; }
+  .block h3.tier + .table-scroll { margin-top: 8px; }
   .offer-note { font-size: 14px; color: var(--muted) !important; }
   @media (max-width: 560px) {
     .block { padding: 22px 18px; }
@@ -173,6 +175,7 @@
   <section class="block" id="meeting-room">
     <h2 data-i18n="r.m.h">Meeting room</h2>
     <p class="sub" data-i18n="r.m.sub">For meetings, interviews and small workshops: 10 at the table, or up to 20 with extra chairs along the sides and back. All prices include GST.</p>
+    <h3 class="tier" data-i18n="r.m.t10">Up to 10 people (at the table)</h3>
     <div class="table-scroll">
       <table>
         <thead>
@@ -186,8 +189,23 @@
         </tbody>
       </table>
     </div>
-    <p class="offer-note" data-i18n="r.m.offer">Launch prices are for a limited time. Monthly members get 10% off the launch price.</p>
+    <h3 class="tier" data-i18n="r.m.t20">11–20 people (extra chairs)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th data-i18n="r.t.booking">Booking</th><th data-i18n="r.t.price">Price</th><th data-i18n="r.t.member">Monthly members</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="r.t.r1">Per hour</td><td class="now">₹500</td><td>₹450</td></tr>
+          <tr><td data-i18n="r.t.r2">4 hours</td><td class="now">₹1,800</td><td>₹1,620</td></tr>
+          <tr><td data-i18n="r.t.r3">9 hours</td><td class="now">₹4,000</td><td>₹3,600</td></tr>
+          <tr><td data-i18n="r.t.r4">Early or late slot, per hour<small>7–9 am or 8–10 pm</small></td><td class="now">₹350</td><td>₹315</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="offer-note" data-i18n="r.m.offer">Launch prices are for a limited time. Monthly members get 10% off the launch price, and 10% off the 11–20 people price.</p>
     <ol>
+      <li data-i18n="r.m.l0">The price is set by the number of people you book for and covers everyone in your group. If more people arrive, the 11–20 people price applies.</li>
       <li data-i18n="r.m.l1">The minimum booking is 2 hours. Monthly members can book for 1 hour.</li>
       <li data-i18n="r.m.l2">Only one discount applies to a booking.</li>
       <li data-i18n="r.m.l3">If your hours add up to more than a package, you pay the package price. For example, 3 hours at the regular rate is charged as 4 hours (₹1,200).</li>
@@ -261,7 +279,9 @@
       'r.m.h': 'मीटिंग रूम', 'r.m.sub': 'मीटिंग, इंटरव्यू और छोटी वर्कशॉप के लिए: टेबल पर 10, या किनारों व पीछे अतिरिक्त कुर्सियाँ लगाकर 20 तक। सभी कीमतों में GST शामिल है।',
       'r.t.booking': 'बुकिंग', 'r.t.regular': 'सामान्य', 'r.t.launch': 'लॉन्च ऑफ़र', 'r.t.member': 'मासिक सदस्य',
       'r.t.r1': 'प्रति घंटा', 'r.t.r2': '4 घंटे', 'r.t.r3': '9 घंटे', 'r.t.r4': 'सुबह जल्दी या देर शाम, प्रति घंटा<small>सुबह 7–9 या रात 8–10</small>',
-      'r.m.offer': 'लॉन्च कीमतें सीमित समय के लिए हैं। मासिक सदस्यों को लॉन्च कीमत पर 10% छूट मिलती है।',
+      'r.m.offer': 'लॉन्च कीमतें सीमित समय के लिए हैं। मासिक सदस्यों को लॉन्च कीमत पर, और 11–20 लोगों वाली कीमत पर भी, 10% छूट मिलती है।',
+      'r.m.t10': '10 लोगों तक (टेबल पर)', 'r.m.t20': '11–20 लोग (अतिरिक्त कुर्सियाँ)', 'r.t.price': 'कीमत',
+      'r.m.l0': 'कीमत इस पर तय होती है कि आप कितने लोगों के लिए बुक करते हैं, और उसमें ग्रुप के सभी लोग शामिल हैं। ज़्यादा लोग आने पर 11–20 लोगों वाली कीमत लगेगी।',
       'r.m.l1': 'कम से कम 2 घंटे की बुकिंग। मासिक सदस्य 1 घंटे के लिए भी बुक कर सकते हैं।',
       'r.m.l2': 'एक बुकिंग पर एक ही छूट लागू होती है।',
       'r.m.l3': 'अगर आपके घंटों का कुल किसी पैकेज से ज़्यादा हो, तो आप पैकेज की कीमत ही देंगे। जैसे, सामान्य दर पर 3 घंटे का शुल्क 4 घंटे (₹1,200) जितना लिया जाएगा।',
@@ -301,7 +321,9 @@
       'r.m.h': 'मीटिंग रूम', 'r.m.sub': 'मीटिंग, इंटरव्ह्यू आणि छोट्या वर्कशॉपसाठी: टेबलवर 10, किंवा बाजूला व मागे जादा खुर्च्या लावून 20 पर्यंत. सर्व दरांमध्ये GST समाविष्ट आहे.',
       'r.t.booking': 'बुकिंग', 'r.t.regular': 'नेहमीचा दर', 'r.t.launch': 'लाँच ऑफर', 'r.t.member': 'मासिक सदस्य',
       'r.t.r1': 'प्रति तास', 'r.t.r2': '4 तास', 'r.t.r3': '9 तास', 'r.t.r4': 'सकाळी लवकर किंवा रात्री उशिरा, प्रति तास<small>सकाळी 7–9 किंवा रात्री 8–10</small>',
-      'r.m.offer': 'लाँच दर मर्यादित काळासाठी आहेत. मासिक सदस्यांना लाँच दरावर 10% सवलत मिळते.',
+      'r.m.offer': 'लाँच दर मर्यादित काळासाठी आहेत. मासिक सदस्यांना लाँच दरावर, आणि 11–20 लोकांच्या दरावरही, 10% सवलत मिळते.',
+      'r.m.t10': '10 लोकांपर्यंत (टेबलवर)', 'r.m.t20': '11–20 लोक (जादा खुर्च्या)', 'r.t.price': 'दर',
+      'r.m.l0': 'तुम्ही किती लोकांसाठी बुक करता त्यावर दर ठरतो, आणि त्यात ग्रुपमधील सर्वजण समाविष्ट आहेत. जास्त लोक आल्यास 11–20 लोकांचा दर लागू होईल.',
       'r.m.l1': 'किमान 2 तासांचे बुकिंग. मासिक सदस्य 1 तासासाठीही बुक करू शकतात.',
       'r.m.l2': 'एका बुकिंगवर एकच सवलत लागू होते.',
       'r.m.l3': 'तुमच्या तासांची एकूण रक्कम एखाद्या पॅकेजपेक्षा जास्त झाल्यास, तुम्ही पॅकेजचीच किंमत द्याल. उदा. नेहमीच्या दराने 3 तासांचे शुल्क 4 तासांइतके (₹1,200) आकारले जाईल.',
@@ -341,7 +363,9 @@
       'r.m.h': 'Meeting room', 'r.m.sub': 'Meetings, interviews aur chhoti workshops ke liye: table pe 10, ya side aur peeche extra chairs lagakar 20 tak. Sabhi prices mein GST included hai.',
       'r.t.booking': 'Booking', 'r.t.regular': 'Regular', 'r.t.launch': 'Launch offer', 'r.t.member': 'Monthly members',
       'r.t.r1': 'Per ghanta', 'r.t.r2': '4 ghante', 'r.t.r3': '9 ghante', 'r.t.r4': 'Early ya late slot, per ghanta<small>Subah 7–9 ya raat 8–10</small>',
-      'r.m.offer': 'Launch prices limited time ke liye hain. Monthly members ko launch price pe 10% off milta hai.',
+      'r.m.offer': 'Launch prices limited time ke liye hain. Monthly members ko launch price pe, aur 11–20 log wale price pe bhi, 10% off milta hai.',
+      'r.m.t10': '10 logon tak (table pe)', 'r.m.t20': '11–20 log (extra chairs)', 'r.t.price': 'Price',
+      'r.m.l0': 'Price is baat pe tay hota hai ki aap kitne logon ke liye book karte hain, aur group ke sab log usmein cover hain. Zyada log aaye toh 11–20 log wala price lagega.',
       'r.m.l1': 'Kam se kam 2 ghante ki booking. Monthly members 1 ghante ke liye bhi book kar sakte hain.',
       'r.m.l2': 'Ek booking pe ek hi discount lagta hai.',
       'r.m.l3': 'Agar aapke ghanton ka total kisi package se zyada ho, toh aap package ki price hi denge. Jaise, regular rate pe 3 ghante ka charge 4 ghante (₹1,200) jitna lagega.',
